@@ -66,4 +66,4 @@ To see the waveform, open it in GTKWave: `gtkwave watchdog.vcd waveform.gtkw`
 
 ## Credit
 
-Builds on my Computer Architecture course (ES213, with lab) at GIKI, Faculty of Engineering Sciences. This version was written fresh, and the watchdog and the `kick` instruction are added.
+Builds on my Computer Architecture course (ES213, with lab, second year) at GIKI, Faculty of Engineering Sciences. This version was written fresh, and the watchdog and the `kick` instruction are added.
