@@ -6,11 +6,12 @@ module control(
   output reg       negate,      // use minus b
   output reg       jump,        // always move to another place in the program
   output reg       branch,      // move only if the two registers are equal
+  output reg       kick,        // tell the watchdog the program is still running
   output reg [1:0] op           // what the ALU should do
 );
   always @(*) begin
     // Everything is off unless the instruction turns it on.
-    write = 0; immediate = 0; negate = 0; jump = 0; branch = 0; op = 0;
+    write = 0; immediate = 0; negate = 0; jump = 0; branch = 0; kick = 0; op = 0;
 
     case (opcode)
       8'd0: begin write = 1; immediate = 1;        end   // loadi rd, number
@@ -21,6 +22,7 @@ module control(
       8'd5: begin write = 1; op = 3;               end   // or    rd, rs, rt
       8'd6: begin jump = 1;                        end   // j     offset
       8'd7: begin branch = 1; op = 1; negate = 1;  end   // beq   offset, rs, rt
+      8'd8: begin kick = 1;                        end   // kick
       default: ;                                         // unknown: do nothing
     endcase
   end

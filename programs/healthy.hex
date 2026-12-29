@@ -1,0 +1,5 @@
+// A device that keeps working. r2 counts the readings it has sent.
+00_01_00_01   // 0: loadi r1, 1
+08_00_00_00   // 1: kick               still running
+02_02_02_01   // 2: add r2, r2, r1     send one reading
+06_FD_00_00   // 3: j -3               back to 1
