@@ -1,0 +1,8 @@
+// The same device with a bug: after 5 readings it gets stuck and stops kicking.
+00_01_00_01   // 0: loadi r1, 1
+00_03_00_05   // 1: loadi r3, 5
+08_00_00_00   // 2: kick               still running
+02_02_02_01   // 3: add r2, r2, r1     send one reading
+07_01_02_03   // 4: beq +1, r2, r3     after 5 readings: go to 6
+06_FC_00_00   // 5: j -4               back to 2
+06_FF_00_00   // 6: j -1               the bug: stuck here forever

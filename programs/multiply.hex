@@ -2,11 +2,13 @@
 00_01_00_06   //  0: loadi r1, 6
 00_02_00_07   //  1: loadi r2, 7        how many times are left
 00_04_00_01   //  2: loadi r4, 1
-07_03_02_00   //  3: beq +3, r2, r0     none left: go to 7
-02_03_03_01   //  4: add r3, r3, r1
-03_02_02_04   //  5: sub r2, r2, r4
-06_FC_00_00   //  6: j -4               back to 3
-01_05_00_03   //  7: mov r5, r3
-04_06_03_01   //  8: and r6, r3, r1
-05_07_03_01   //  9: or  r7, r3, r1
-06_FF_00_00   // 10: j -1               stay here
+08_00_00_00   //  3: kick               still running
+07_03_02_00   //  4: beq +3, r2, r0     none left: go to 8
+02_03_03_01   //  5: add r3, r3, r1
+03_02_02_04   //  6: sub r2, r2, r4
+06_FB_00_00   //  7: j -5               back to 3
+01_05_00_03   //  8: mov r5, r3
+04_06_03_01   //  9: and r6, r3, r1
+05_07_03_01   // 10: or  r7, r3, r1
+08_00_00_00   // 11: kick
+06_FE_00_00   // 12: j -2               stay here, still kicking
