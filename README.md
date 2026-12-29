@@ -66,4 +66,4 @@ To see the waveform, open it in GTKWave: `gtkwave watchdog.vcd waveform.gtkw`
 
 ## Credit
 
-The eight basic instructions follow the teaching processor from the CO224 Computer Architecture lab at the University of Peradeniya. The watchdog and the `kick` instruction are added here.
+Builds on my Computer Architecture course (ES213, with lab) at GIKI, Faculty of Engineering Sciences. This version was written fresh, and the watchdog and the `kick` instruction are added.
